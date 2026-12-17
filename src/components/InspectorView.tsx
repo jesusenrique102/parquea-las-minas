@@ -48,16 +48,16 @@ export function InspectorView({
 
   if (!unlocked) {
     return (
-      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center px-4 py-12">
-        <Card className="p-6 rounded-[28px] chatgpt-composer-shadow space-y-5 text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-foreground">
-            <Lock className="h-5 w-5" strokeWidth={1.75} />
+      <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center px-4 py-12">
+        <Card className="p-6 rounded-2xl chatgpt-composer-shadow space-y-5 text-center">
+          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-secondary text-foreground">
+            <Lock className="h-[18px] w-[18px]" strokeWidth={1.65} />
           </div>
-          <div>
-            <h1 className="text-xl font-semibold tracking-tight text-foreground">
+          <div className="space-y-1">
+            <h1 className="text-lg font-semibold tracking-tight text-foreground">
               Acceso para Fiscales
             </h1>
-            <p className="text-xs text-muted-foreground mt-1">
+            <p className="text-xs text-muted-foreground">
               Verificación en calle de placas en Las Minas. PIN demo: 1234.
             </p>
           </div>
@@ -71,10 +71,11 @@ export function InspectorView({
               if (v === '1234') setUnlocked(true)
             }}
             placeholder="Ingresa PIN de 4 dígitos"
-            className="w-full h-11 rounded-xl border border-input bg-background px-4 text-center font-mono text-base tracking-[0.4em] text-foreground placeholder:tracking-normal placeholder:font-sans placeholder:text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+            className="w-full h-10 rounded-xl border border-input bg-background px-3.5 text-center font-mono text-sm tracking-[0.35em] text-foreground placeholder:tracking-normal placeholder:font-sans placeholder:text-[13px] placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors"
           />
           <Button
             variant="primary"
+            size="lg"
             className="w-full"
             onClick={() => setUnlocked(true)}
           >
@@ -86,9 +87,10 @@ export function InspectorView({
   }
 
   const cleanQuery = normalizePlate(query)
-  const latestMatch = cleanQuery.length >= 3
-    ? sessions.find((s) => s.plate.includes(cleanQuery))
-    : undefined
+  const latestMatch =
+    cleanQuery.length >= 3
+      ? sessions.find((s) => s.plate.includes(cleanQuery))
+      : undefined
 
   const filteredList = sessions.filter((s) => {
     const matchZone = zoneFilter === 'ALL' || s.zoneCode === zoneFilter
@@ -102,12 +104,15 @@ export function InspectorView({
     if (!latestMatch) {
       const hasNotice = noticedPlates.includes(cleanQuery)
       return (
-        <Card className="p-5 rounded-2xl border-danger-foreground/25 bg-danger/45 space-y-4">
+        <Card className="p-4 border-danger-foreground/20 bg-danger/40 space-y-3.5">
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3">
-              <XCircle className="h-6 w-6 text-danger-foreground shrink-0" strokeWidth={1.75} />
+              <XCircle
+                className="h-5 w-5 text-danger-foreground shrink-0"
+                strokeWidth={1.65}
+              />
               <div>
-                <p className="font-mono text-lg font-semibold tracking-wider text-foreground">
+                <p className="font-mono text-base font-semibold tracking-wider text-foreground">
                   {formatPlateDisplay(cleanQuery)}
                 </p>
                 <p className="text-xs text-danger-foreground font-medium">
@@ -130,7 +135,7 @@ export function InspectorView({
                 setQuery('')
               }}
             >
-              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+              <Plus className="h-3.5 w-3.5" strokeWidth={1.85} />
               Cobro asistido 1 h ({formatUsd(config.hourlyRateUsd)})
             </Button>
             <Button
@@ -139,7 +144,9 @@ export function InspectorView({
               disabled={hasNotice}
               onClick={() => {
                 setNoticedPlates((prev) => [...prev, cleanQuery])
-                onNotify(`Aviso de cortesía registrado para ${formatPlateDisplay(cleanQuery)}`)
+                onNotify(
+                  `Aviso de cortesía registrado para ${formatPlateDisplay(cleanQuery)}`
+                )
               }}
             >
               {hasNotice ? 'Aviso registrado' : 'Registrar aviso de cortesía'}
@@ -158,28 +165,28 @@ export function InspectorView({
         icon: CheckCircle2,
         badge: 'success' as const,
         label: 'Vigente',
-        box: 'bg-success/45 border-success-foreground/20',
+        box: 'bg-success/40 border-success-foreground/20',
         iconColor: 'text-success-foreground',
       },
       expiring: {
         icon: Clock,
         badge: 'warning' as const,
         label: 'Por vencer',
-        box: 'bg-warning/45 border-warning-foreground/20',
+        box: 'bg-warning/40 border-warning-foreground/20',
         iconColor: 'text-warning-foreground',
       },
       grace: {
         icon: AlertTriangle,
         badge: 'warning' as const,
         label: 'En gracia (10 min)',
-        box: 'bg-warning/45 border-warning-foreground/20',
+        box: 'bg-warning/40 border-warning-foreground/20',
         iconColor: 'text-warning-foreground',
       },
       expired: {
         icon: XCircle,
         badge: 'danger' as const,
         label: 'Vencido',
-        box: 'bg-danger/45 border-danger-foreground/20',
+        box: 'bg-danger/40 border-danger-foreground/20',
         iconColor: 'text-danger-foreground',
       },
     }[st]
@@ -187,15 +194,18 @@ export function InspectorView({
     const Icon = configMap.icon
 
     return (
-      <Card className={cn('p-5 rounded-2xl space-y-3', configMap.box)}>
+      <Card className={cn('p-4 space-y-3', configMap.box)}>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Icon className={cn('h-6 w-6 shrink-0', configMap.iconColor)} strokeWidth={1.75} />
+            <Icon
+              className={cn('h-5 w-5 shrink-0', configMap.iconColor)}
+              strokeWidth={1.65}
+            />
             <div>
-              <p className="font-mono text-lg font-semibold tracking-wider text-foreground">
+              <p className="font-mono text-base font-semibold tracking-wider text-foreground">
                 {formatPlateDisplay(latestMatch.plate)}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground tabular-nums">
                 {latestMatch.zoneCode} · {latestMatch.zoneName} · Vence{' '}
                 {formatClockTime(latestMatch.expiresAt)}
               </p>
@@ -204,8 +214,8 @@ export function InspectorView({
           <Badge variant={configMap.badge}>{configMap.label}</Badge>
         </div>
 
-        <div className="flex items-center justify-between text-xs pt-2 border-t border-border/60">
-          <span className="font-mono tabular-nums text-foreground font-medium">
+        <div className="flex items-center justify-between text-xs pt-2.5 border-t border-border/60">
+          <span className="tabular-nums text-foreground font-medium">
             {st === 'active' || st === 'expiring'
               ? `Restan ${formatCountdown(latestMatch.expiresAt - now)}`
               : `Ticket ${latestMatch.id}`}
@@ -214,7 +224,9 @@ export function InspectorView({
             <Button
               variant="primary"
               size="sm"
-              onClick={() => onAssistedCharge(latestMatch.plate, latestMatch.zoneCode)}
+              onClick={() =>
+                onAssistedCharge(latestMatch.plate, latestMatch.zoneCode)
+              }
             >
               Renovar 1 h en calle
             </Button>
@@ -225,14 +237,14 @@ export function InspectorView({
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:py-10 space-y-6">
+    <div className="mx-auto w-full max-w-[680px] px-4 py-6 sm:py-10 space-y-5">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground mb-1">
-            <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.65} />
             Modo Fiscal activo
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-foreground">
             Verificación de placas en calle
           </h1>
         </div>
@@ -241,18 +253,26 @@ export function InspectorView({
         </Button>
       </div>
 
-      {/* ChatGPT-style Search Composer */}
-      <div className="rounded-[24px] border border-border bg-card px-4 py-3 chatgpt-composer-shadow flex items-center gap-3">
-        <Search className="h-5 w-5 text-muted-foreground shrink-0" strokeWidth={1.75} />
+      {/* Search bar matching ChatGPT input geometry */}
+      <div className="rounded-full border border-border bg-card px-4 h-11 chatgpt-composer-shadow flex items-center gap-2.5 focus-within:border-foreground/30 transition-colors">
+        <Search
+          className="h-[18px] w-[18px] text-muted-foreground shrink-0"
+          strokeWidth={1.65}
+        />
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(normalizePlate(e.target.value))}
-          placeholder="Consulta rápida por placa (ej. AB492CD o prueba XY999ZZ)"
-          className="flex-1 bg-transparent font-mono text-base uppercase tracking-wider text-foreground placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-sm placeholder:text-muted-foreground focus:outline-none"
+          placeholder="Consulta rápida por placa (ej. AB492CD o XY999ZZ)"
+          className="flex-1 bg-transparent font-mono text-sm uppercase tracking-wider text-foreground placeholder:font-sans placeholder:normal-case placeholder:tracking-normal placeholder:text-[13px] placeholder:text-muted-foreground focus:outline-none"
         />
         {query && (
-          <Button variant="ghost" size="sm" onClick={() => setQuery('')}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setQuery('')}
+            className="h-7 px-2.5 rounded-full text-xs text-muted-foreground"
+          >
             Limpiar
           </Button>
         )}
@@ -265,10 +285,10 @@ export function InspectorView({
         <button
           onClick={() => setZoneFilter('ALL')}
           className={cn(
-            'rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
+            'inline-flex h-8 items-center rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer',
             zoneFilter === 'ALL'
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-secondary text-foreground hover:bg-accent'
+              ? 'border-foreground/30 bg-secondary text-foreground'
+              : 'border-border bg-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/60'
           )}
         >
           Todas las zonas
@@ -278,10 +298,10 @@ export function InspectorView({
             key={z.id}
             onClick={() => setZoneFilter(z.code)}
             className={cn(
-              'rounded-full px-3 py-1.5 font-mono text-xs font-medium transition-colors cursor-pointer',
+              'inline-flex h-8 items-center rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer',
               zoneFilter === z.code
-                ? 'bg-primary text-primary-foreground'
-                : 'bg-secondary text-foreground hover:bg-accent'
+                ? 'border-foreground/30 bg-secondary text-foreground'
+                : 'border-border bg-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/60'
             )}
           >
             {z.code}
@@ -290,7 +310,7 @@ export function InspectorView({
       </div>
 
       {/* Live Sessions List */}
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         <p className="text-xs font-medium text-muted-foreground">
           Vehículos registrados hoy ({filteredList.length})
         </p>
@@ -308,16 +328,16 @@ export function InspectorView({
               key={s.id}
               className="px-4 py-3 flex items-center justify-between gap-3"
             >
-              <div className="flex items-center gap-3 min-w-0">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <span className="font-mono text-sm font-semibold tracking-wider text-foreground">
                   {formatPlateDisplay(s.plate)}
                 </span>
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   {s.zoneCode}
                 </span>
                 <Badge variant={badge.variant}>{badge.label}</Badge>
               </div>
-              <span className="font-mono tabular-nums text-xs text-muted-foreground shrink-0">
+              <span className="tabular-nums text-xs text-muted-foreground shrink-0">
                 {st === 'active' || st === 'expiring'
                   ? formatCountdown(s.expiresAt - now)
                   : `Venció ${formatClockTime(s.expiresAt)}`}

@@ -48,38 +48,38 @@ export function ReceiptModal({
       subtitle={`Comprobante ${session.id} · Las Minas, San Antonio`}
     >
       <div className="space-y-4">
-        <div className="rounded-2xl border border-border bg-secondary/45 p-4 space-y-2.5 text-sm">
-          <div className="flex items-center justify-between">
+        <div className="rounded-xl border border-border divide-y divide-border overflow-hidden text-[13px]">
+          <div className="flex items-center justify-between px-3.5 py-2.5">
             <span className="text-muted-foreground">Placa</span>
             <span className="font-mono font-semibold text-foreground tracking-wider">
               {formatPlateDisplay(session.plate)}
             </span>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between px-3.5 py-2.5">
             <span className="text-muted-foreground">Zona</span>
             <span className="font-medium text-foreground">
-              <span className="font-mono">{session.zoneCode}</span> · {session.zoneName}
+              {session.zoneCode} · {session.zoneName}
             </span>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between px-3.5 py-2.5">
             <span className="text-muted-foreground">Horario</span>
-            <span className="font-mono tabular-nums text-foreground">
+            <span className="tabular-nums text-foreground">
               {formatClockTime(session.startedAt)} a {formatClockTime(session.expiresAt)}
             </span>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between px-3.5 py-2.5">
             <span className="text-muted-foreground">Método</span>
             <Badge variant="neutral">
               {METHOD_LABEL[session.paymentMethod]} · Ref {session.paymentRef}
             </Badge>
           </div>
-          <div className="border-t border-border pt-2.5 mt-2.5 flex items-center justify-between">
+          <div className="flex items-center justify-between px-3.5 py-2.5 bg-secondary/40">
             <span className="font-medium text-foreground">Total pagado</span>
-            <div className="text-right font-mono tabular-nums">
+            <div className="text-right tabular-nums">
               <p className="font-semibold text-foreground">
                 {formatUsd(session.amountUsd)}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[11px] text-muted-foreground">
                 {formatBs(session.amountBs)}
               </p>
             </div>
@@ -91,22 +91,23 @@ export function ReceiptModal({
         <div className="flex items-center gap-2">
           <Button
             variant="secondary"
+            size="lg"
             className="flex-1"
             onClick={handleCopySummary}
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4" strokeWidth={2} />
+                <Check className="h-3.5 w-3.5" strokeWidth={2} />
                 Copiado
               </>
             ) : (
               <>
-                <Copy className="h-4 w-4" strokeWidth={1.75} />
+                <Copy className="h-3.5 w-3.5" strokeWidth={1.65} />
                 Copiar recibo
               </>
             )}
           </Button>
-          <Button variant="primary" className="flex-1" onClick={onClose}>
+          <Button variant="primary" size="lg" className="flex-1" onClick={onClose}>
             Cerrar
           </Button>
         </div>

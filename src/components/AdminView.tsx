@@ -78,7 +78,8 @@ export function AdminView({
       category: 'Comercio aliado',
       title: adTitle.trim(),
       description:
-        adDesc.trim() || 'Presenta tu ticket activo de Parquea para disfrutar este beneficio.',
+        adDesc.trim() ||
+        'Presenta tu ticket activo de Parquea para disfrutar este beneficio.',
       ctaLabel: 'Ver beneficio',
       promoCode: (adPromo.trim() || 'LASMINAS').toUpperCase(),
       distanceText: adDistance.trim() || 'Sector Las Minas',
@@ -93,13 +94,16 @@ export function AdminView({
     onNotify('Anuncio publicado en el espacio patrocinado')
   }
 
+  const inputCls =
+    'w-full h-10 rounded-xl border border-input bg-background px-3.5 text-[13px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors'
+
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:py-10 space-y-6">
+    <div className="mx-auto w-full max-w-[720px] px-4 py-6 sm:py-10 space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-foreground">
           Panel de operación
         </h1>
-        <p className="text-sm text-muted-foreground mt-0.5">
+        <p className="text-[13px] text-muted-foreground mt-0.5">
           Control rápido de tarifas, recaudación y anuncios en Las Minas.
         </p>
       </div>
@@ -108,31 +112,31 @@ export function AdminView({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Card className="p-4 space-y-1">
           <p className="text-xs text-muted-foreground">Tickets activos</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-foreground">
+          <p className="tabular-nums text-2xl font-semibold text-foreground">
             {activeSessionsCount}
           </p>
         </Card>
         <Card className="p-4 space-y-1">
           <p className="text-xs text-muted-foreground">Recaudación hoy</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-foreground">
+          <p className="tabular-nums text-2xl font-semibold text-foreground">
             {formatUsd(totalUsd)}
           </p>
-          <p className="font-mono tabular-nums text-[11px] text-muted-foreground">
+          <p className="tabular-nums text-[11px] text-muted-foreground">
             {formatBs(totalBs)}
           </p>
         </Card>
         <Card className="p-4 space-y-1">
           <p className="text-xs text-muted-foreground">Placas hoy</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-foreground">
+          <p className="tabular-nums text-2xl font-semibold text-foreground">
             {sessions.length}
           </p>
         </Card>
         <Card className="p-4 space-y-1">
           <p className="text-xs text-muted-foreground">Anuncios (clics)</p>
-          <p className="font-mono tabular-nums text-2xl font-semibold text-foreground">
+          <p className="tabular-nums text-2xl font-semibold text-foreground">
             {totalClicks}
           </p>
-          <p className="font-mono tabular-nums text-[11px] text-muted-foreground">
+          <p className="tabular-nums text-[11px] text-muted-foreground">
             {totalImpressions} vistas
           </p>
         </Card>
@@ -141,7 +145,10 @@ export function AdminView({
       {/* Pricing & BCV Config */}
       <Card className="p-5 space-y-4">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
+          <SlidersHorizontal
+            className="h-4 w-4 text-muted-foreground"
+            strokeWidth={1.65}
+          />
           <h2 className="text-sm font-semibold text-foreground">
             Tarifa y tasa del día
           </h2>
@@ -157,7 +164,7 @@ export function AdminView({
               step="0.25"
               value={hourlyRate}
               onChange={(e) => setHourlyRate(e.target.value)}
-              className="w-full h-10 rounded-xl border border-input bg-background px-3 font-mono text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              className={`${inputCls} tabular-nums`}
             />
           </div>
           <div className="space-y-1.5">
@@ -169,11 +176,11 @@ export function AdminView({
               step="0.1"
               value={bcvRate}
               onChange={(e) => setBcvRate(e.target.value)}
-              className="w-full h-10 rounded-xl border border-input bg-background px-3 font-mono text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              className={`${inputCls} tabular-nums`}
             />
           </div>
-          <Button variant="primary" onClick={handleSaveRates} className="h-10">
-            <Check className="h-4 w-4" strokeWidth={2} />
+          <Button variant="primary" size="lg" onClick={handleSaveRates}>
+            <Check className="h-4 w-4" strokeWidth={1.85} />
             Guardar cambios
           </Button>
         </div>
@@ -183,7 +190,10 @@ export function AdminView({
       <Card className="p-5 space-y-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <Megaphone className="h-4 w-4 text-muted-foreground" strokeWidth={1.75} />
+            <Megaphone
+              className="h-4 w-4 text-muted-foreground"
+              strokeWidth={1.65}
+            />
             <div>
               <h2 className="text-sm font-semibold text-foreground">
                 Espacio publicitario nativo
@@ -198,7 +208,7 @@ export function AdminView({
             size="sm"
             onClick={() => setShowAdForm((v) => !v)}
           >
-            <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+            <Plus className="h-3.5 w-3.5" strokeWidth={1.85} />
             {showAdForm ? 'Cancelar' : 'Nuevo anuncio'}
           </Button>
         </div>
@@ -206,7 +216,7 @@ export function AdminView({
         {showAdForm && (
           <form
             onSubmit={handleAddAd}
-            className="rounded-2xl border border-border bg-secondary/45 p-4 space-y-3"
+            className="rounded-xl border border-border bg-secondary/45 p-4 space-y-3"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
@@ -215,14 +225,14 @@ export function AdminView({
                 value={bizName}
                 onChange={(e) => setBizName(e.target.value)}
                 placeholder="Nombre del comercio (ej. Panadería Las Minas)"
-                className="h-10 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className={inputCls}
               />
               <input
                 type="text"
                 value={adPromo}
                 onChange={(e) => setAdPromo(e.target.value)}
                 placeholder="Código promo (ej. MINAS15)"
-                className="h-10 rounded-xl border border-input bg-background px-3 font-mono text-sm uppercase text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className={`${inputCls} font-mono uppercase`}
               />
             </div>
             <input
@@ -232,7 +242,7 @@ export function AdminView({
               onChange={(e) => setAdTitle(e.target.value)}
               placeholder="Título corto de la oferta (máx. 45 caracteres)"
               maxLength={55}
-              className="w-full h-10 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+              className={inputCls}
             />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
@@ -240,14 +250,14 @@ export function AdminView({
                 value={adDesc}
                 onChange={(e) => setAdDesc(e.target.value)}
                 placeholder="Descripción breve en 1 línea"
-                className="h-10 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className={inputCls}
               />
               <input
                 type="text"
                 value={adDistance}
                 onChange={(e) => setAdDistance(e.target.value)}
                 placeholder="Ubicación (ej. Frente a la Redoma)"
-                className="h-10 rounded-xl border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className={inputCls}
               />
             </div>
             <div className="flex justify-end">
@@ -258,19 +268,19 @@ export function AdminView({
           </form>
         )}
 
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           {ads.map((ad) => (
             <div
               key={ad.id}
-              className="rounded-2xl border border-border bg-background p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-xl border border-border bg-background p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
-              <div className="flex items-start gap-3 min-w-0">
-                <div className="h-9 w-9 shrink-0 rounded-xl bg-secondary flex items-center justify-center text-xs font-semibold text-foreground">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="h-9 w-9 shrink-0 rounded-full bg-secondary flex items-center justify-center text-xs font-semibold text-foreground">
                   {ad.accentInitials}
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-medium text-foreground">
+                    <span className="text-[13px] font-medium text-foreground">
                       {ad.businessName}
                     </span>
                     <Badge variant={ad.active ? 'success' : 'neutral'}>
@@ -284,13 +294,13 @@ export function AdminView({
               </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-                <div className="flex items-center gap-3 font-mono tabular-nums text-xs text-muted-foreground">
+                <div className="flex items-center gap-3 tabular-nums text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1" title="Impresiones">
-                    <Eye className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <Eye className="h-3.5 w-3.5" strokeWidth={1.65} />
                     {ad.impressions}
                   </span>
                   <span className="inline-flex items-center gap-1" title="Clics">
-                    <MousePointerClick className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <MousePointerClick className="h-3.5 w-3.5" strokeWidth={1.65} />
                     {ad.clicks}
                   </span>
                 </div>
