@@ -129,7 +129,7 @@ export function DriverView({
     setPaymentRef('')
   }
 
-  // 3. ACTIVE TICKET — Ultra clean, ChatGPT-like calm focus
+  // 3. ACTIVE TICKET
   if (activeSession) {
     const remainingMs = activeSession.expiresAt - now
     const totalMs = Math.max(1, activeSession.expiresAt - activeSession.startedAt)
@@ -162,7 +162,6 @@ export function DriverView({
     return (
       <div className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-between px-4 py-8 sm:py-12">
         <div className="my-auto space-y-8">
-          {/* Status + Plate */}
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
               <span className={cn('h-2 w-2 rounded-full', statusMeta.dot)} />
@@ -173,19 +172,18 @@ export function DriverView({
               </span>
             </div>
 
-            <p className="font-mono tabular-nums text-5xl sm:text-6xl font-semibold tracking-tight text-foreground">
+            <p className="tabular-nums text-5xl sm:text-6xl font-semibold tracking-tight text-foreground">
               {formatCountdown(remainingMs)}
             </p>
 
             <p className="text-sm text-muted-foreground">
               {activeSession.zoneCode} · {activeSession.zoneName} · Vence a las{' '}
-              <span className="font-mono tabular-nums text-foreground">
+              <span className="tabular-nums text-foreground font-medium">
                 {formatClockTime(activeSession.expiresAt)}
               </span>
             </p>
           </div>
 
-          {/* Hairline progress */}
           <div className="mx-auto max-w-sm h-1 w-full rounded-full bg-secondary overflow-hidden">
             <div
               className={cn('h-full rounded-full transition-all duration-500', statusMeta.bar)}
@@ -193,14 +191,13 @@ export function DriverView({
             />
           </div>
 
-          {/* Two clear actions */}
           <div className="flex items-center justify-center gap-2.5 flex-wrap">
             <Button
               variant="primary"
               size="lg"
               onClick={() => onExtendSession(activeSession.id, 30)}
             >
-              <Plus className="h-4 w-4" strokeWidth={2} />
+              <Plus className="h-4 w-4" strokeWidth={1.85} />
               Extender 30 min ({formatUsd(Number((ratePerHour / 2).toFixed(2)))})
             </Button>
             <Button
@@ -208,12 +205,12 @@ export function DriverView({
               size="lg"
               onClick={() => onOpenReceipt(activeSession)}
             >
-              <Receipt className="h-4 w-4" strokeWidth={1.75} />
+              <Receipt className="h-4 w-4" strokeWidth={1.65} />
               Ver recibo
             </Button>
           </div>
 
-          <div className="flex items-center justify-center gap-5 text-xs text-muted-foreground">
+          <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground">
             <button
               onClick={onStartAnother}
               className="hover:text-foreground transition-colors cursor-pointer"
@@ -230,7 +227,6 @@ export function DriverView({
           </div>
         </div>
 
-        {/* Sponsored Ad Slot cleanly anchored below */}
         <div className="pt-8">
           <SponsoredAdCard ad={activeAd} variant="full" onAdClick={onAdClick} />
         </div>
@@ -238,7 +234,7 @@ export function DriverView({
     )
   }
 
-  // 2. CHECKOUT — Flat, uncluttered, single surface
+  // 2. CHECKOUT
   if (step === 'checkout') {
     const canConfirm =
       paymentMethod !== 'pago_movil' || paymentRef.trim().length >= 4
@@ -249,13 +245,13 @@ export function DriverView({
     }
 
     return (
-      <div className="mx-auto flex w-full max-w-[540px] flex-1 flex-col justify-center px-4 py-8 space-y-6">
+      <div className="mx-auto flex w-full max-w-[520px] flex-1 flex-col justify-center px-4 py-8 space-y-6">
         <div className="flex items-center justify-between">
           <button
             onClick={() => setStep('compose')}
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.65} />
             Atrás
           </button>
 
@@ -264,25 +260,23 @@ export function DriverView({
           </span>
         </div>
 
-        {/* Clean Total Header */}
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground tabular-nums">
             Paga {formatUsd(amountUsd)}{' '}
-            <span className="text-base font-normal text-muted-foreground font-mono tabular-nums">
+            <span className="text-base font-normal text-muted-foreground">
               ({formatBs(amountBs)})
             </span>
           </h1>
           <p className="text-sm text-muted-foreground">
             {durationMinutes >= 60 ? `${durationMinutes / 60} h` : `${durationMinutes} min`} en{' '}
             {selectedZone.name}, hasta las{' '}
-            <span className="font-mono tabular-nums text-foreground">
+            <span className="tabular-nums text-foreground font-medium">
               {formatClockTime(estimatedEnd)}
             </span>
             .
           </p>
         </div>
 
-        {/* Method Switcher */}
         <div className="grid grid-cols-3 gap-1 rounded-full bg-secondary p-1">
           {[
             { id: 'pago_movil' as const, label: 'Pago Móvil', icon: Smartphone },
@@ -302,14 +296,13 @@ export function DriverView({
                     : 'text-muted-foreground hover:text-foreground'
                 )}
               >
-                <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <Icon className="h-3.5 w-3.5" strokeWidth={1.65} />
                 {m.label}
               </button>
             )
           })}
         </div>
 
-        {/* Flat Payment Details */}
         {paymentMethod === 'pago_movil' && (
           <div className="space-y-4">
             <div className="rounded-2xl border border-border divide-y divide-border overflow-hidden">
@@ -332,13 +325,13 @@ export function DriverView({
                   <button
                     type="button"
                     onClick={() => copyValue(row.key, row.value)}
-                    className="inline-flex items-center gap-2 font-mono text-sm text-foreground hover:opacity-75 transition-opacity cursor-pointer"
+                    className="inline-flex items-center gap-2 tabular-nums text-sm font-medium text-foreground hover:opacity-75 transition-opacity cursor-pointer"
                   >
                     <span>{row.display ?? row.value}</span>
                     {copiedField === row.key ? (
                       <Check className="h-3.5 w-3.5 text-success-foreground" strokeWidth={2} />
                     ) : (
-                      <Copy className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.75} />
+                      <Copy className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.65} />
                     )}
                   </button>
                 </div>
@@ -376,7 +369,7 @@ export function DriverView({
                   setPaymentRef(e.target.value.replace(/\D/g, '').slice(0, 8))
                 }
                 placeholder="Últimos 4 a 6 dígitos"
-                className="w-full h-11 rounded-2xl border border-input bg-background px-4 font-mono text-sm text-foreground placeholder:font-sans placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full h-11 rounded-2xl border border-input bg-background px-4 tabular-nums text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
           </div>
@@ -384,7 +377,7 @@ export function DriverView({
 
         {paymentMethod === 'card' && (
           <div className="rounded-2xl border border-border px-4 py-3.5 flex items-center justify-between">
-            <span className="font-mono text-sm text-foreground">
+            <span className="tabular-nums text-sm text-foreground">
               •••• •••• •••• 4242
             </span>
             <span className="text-xs text-muted-foreground">Visa Demo</span>
@@ -395,7 +388,7 @@ export function DriverView({
           <div className="rounded-2xl border border-border px-4 py-3.5 flex items-center justify-between">
             <div>
               <p className="text-xs text-muted-foreground">Correo Zelle</p>
-              <p className="font-mono text-sm text-foreground mt-0.5">
+              <p className="text-sm font-medium text-foreground mt-0.5">
                 pagos@parquealasminas.com
               </p>
             </div>
@@ -412,7 +405,7 @@ export function DriverView({
         <Button
           variant="primary"
           size="lg"
-          className="w-full h-12"
+          className="w-full h-11"
           disabled={!canConfirm}
           onClick={handleConfirmPayment}
         >
@@ -422,18 +415,16 @@ export function DriverView({
     )
   }
 
-  // 1. HOME — Pure ChatGPT Composition: Centered Heading + Clean Composer + Suggestion Pills + Subtle Bottom Ad
+  // 1. HOME — Pure ChatGPT Harmony
   return (
-    <div className="mx-auto flex w-full max-w-[680px] flex-1 flex-col justify-between px-4 pb-5 pt-6">
-      <div className="my-auto w-full space-y-5">
-        {/* Single calm heading exactly like ChatGPT */}
-        <h1 className="text-center text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] text-foreground">
+    <div className="mx-auto flex w-full max-w-[640px] flex-1 flex-col justify-between px-4 pb-5 pt-6">
+      <div className="my-auto w-full space-y-4">
+        <h1 className="text-center text-[26px] sm:text-[30px] font-semibold tracking-[-0.02em] text-foreground pb-1">
           Estaciona en Las Minas
         </h1>
 
-        {/* ChatGPT Composer Box */}
+        {/* ChatGPT Composer */}
         <div className="rounded-[28px] border border-border bg-card dark:bg-secondary/90 px-4 pt-3.5 pb-3 chatgpt-composer-shadow transition-colors focus-within:border-foreground/25">
-          {/* Row 1: Direct Plate Input */}
           <input
             type="text"
             value={plateInput}
@@ -444,22 +435,19 @@ export function DriverView({
             placeholder="Escribe tu placa (ej. AB123CD)"
             autoComplete="off"
             spellCheck={false}
-            className="w-full bg-transparent px-1.5 py-1.5 text-lg font-mono font-medium uppercase tracking-wider text-foreground placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-base placeholder:text-muted-foreground focus:outline-none"
+            className="w-full bg-transparent px-1.5 py-1.5 text-[17px] font-mono font-medium uppercase tracking-wider text-foreground placeholder:font-sans placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-[15px] placeholder:text-muted-foreground focus:outline-none"
           />
 
-          {/* Row 2: Composer Footer Bar (Left: subtle controls · Right: price + circular send CTA) */}
           <div className="mt-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 flex-wrap">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={onOpenQrModal}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
               >
-                <MapPin className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span className="font-mono text-foreground">{selectedZone.code}</span>
-                <span className="hidden sm:inline truncate max-w-[140px]">
-                  {selectedZone.name}
-                </span>
+                <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.65} />
+                <span className="text-foreground">{selectedZone.code}</span>
+                <span className="hidden sm:inline">· {selectedZone.name}</span>
               </button>
 
               <button
@@ -467,17 +455,17 @@ export function DriverView({
                 onClick={() =>
                   setVehicleType((v) => (v === 'car' ? 'moto' : 'car'))
                 }
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors cursor-pointer"
                 title="Cambiar tipo de vehículo"
               >
                 {vehicleType === 'car' ? (
                   <>
-                    <Car className="h-3.5 w-3.5 text-foreground" strokeWidth={1.75} />
+                    <Car className="h-3.5 w-3.5 text-foreground" strokeWidth={1.65} />
                     <span>Carro</span>
                   </>
                 ) : (
                   <>
-                    <Bike className="h-3.5 w-3.5 text-foreground" strokeWidth={1.75} />
+                    <Bike className="h-3.5 w-3.5 text-foreground" strokeWidth={1.65} />
                     <span>Moto</span>
                   </>
                 )}
@@ -485,11 +473,12 @@ export function DriverView({
             </div>
 
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="font-mono tabular-nums text-xs text-muted-foreground">
+              <span className="tabular-nums text-[13px] text-muted-foreground">
                 <strong className="font-semibold text-foreground">
                   {formatUsd(amountUsd)}
-                </strong>{' '}
-                · {formatBs(amountBs)}
+                </strong>
+                <span className="mx-1 opacity-50">·</span>
+                <span>{formatBs(amountBs)}</span>
               </span>
 
               <button
@@ -498,74 +487,68 @@ export function DriverView({
                 onClick={() => setStep('checkout')}
                 aria-label="Continuar al pago"
                 className={cn(
-                  'flex h-9 w-9 items-center justify-center rounded-full transition-opacity cursor-pointer',
+                  'flex h-8 w-8 items-center justify-center rounded-full transition-opacity cursor-pointer',
                   plateValid
                     ? 'bg-primary text-primary-foreground hover:opacity-85'
-                    : 'bg-muted-foreground/25 text-background dark:text-background/70 cursor-not-allowed'
+                    : 'bg-foreground/15 text-background dark:text-background/70 cursor-not-allowed'
                 )}
               >
-                <ArrowUp className="h-4 w-4" strokeWidth={2.25} />
+                <ArrowUp className="h-4 w-4" strokeWidth={2.2} />
               </button>
             </div>
           </div>
         </div>
 
-        {/* ChatGPT-style Suggestion Pills directly below Composer: Duration + Saved Plates */}
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-center gap-2 flex-wrap">
-            {DURATION_OPTIONS.map((opt) => {
-              const selected = durationMinutes === opt.minutes
-              const price = calcUsd(opt.minutes)
-              return (
-                <button
-                  key={opt.minutes}
-                  type="button"
-                  onClick={() => setDurationMinutes(opt.minutes)}
-                  className={cn(
-                    'rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
-                    selected
-                      ? 'border-primary bg-primary text-primary-foreground'
-                      : 'border-border bg-background text-muted-foreground hover:text-foreground hover:bg-secondary/70'
-                  )}
-                >
-                  <span>{opt.label}</span>
-                  <span
-                    className={cn(
-                      'ml-1.5 font-mono tabular-nums',
-                      selected ? 'opacity-85' : 'opacity-70'
-                    )}
-                  >
-                    {formatUsd(price)}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-
-          {savedPlates.length > 0 && (
-            <div className="flex items-center justify-center gap-1.5 flex-wrap text-xs text-muted-foreground">
-              <span>Placas guardadas:</span>
-              {savedPlates.map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => onPlateChange(p)}
-                  className={cn(
-                    'rounded-full px-2.5 py-0.5 font-mono text-xs transition-colors cursor-pointer',
-                    cleanPlate === p
-                      ? 'bg-secondary text-foreground font-semibold'
-                      : 'hover:bg-secondary/80 hover:text-foreground'
-                  )}
-                >
-                  {formatPlateDisplay(p)}
-                </button>
-              ))}
-            </div>
-          )}
+        {/* Subtle Duration Suggestion Pills (ChatGPT suggestion pill discipline) */}
+        <div className="flex items-center justify-center gap-2 flex-wrap pt-1">
+          {DURATION_OPTIONS.map((opt) => {
+            const selected = durationMinutes === opt.minutes
+            const price = calcUsd(opt.minutes)
+            return (
+              <button
+                key={opt.minutes}
+                type="button"
+                onClick={() => setDurationMinutes(opt.minutes)}
+                className={cn(
+                  'inline-flex h-8 items-center gap-1.5 rounded-full border px-3.5 text-xs transition-colors cursor-pointer tabular-nums',
+                  selected
+                    ? 'border-foreground/30 bg-secondary text-foreground font-medium'
+                    : 'border-border bg-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/60'
+                )}
+              >
+                <span>{opt.label}</span>
+                <span className={cn(selected ? 'text-foreground/75' : 'text-muted-foreground/80')}>
+                  {formatUsd(price)}
+                </span>
+              </button>
+            )
+          })}
         </div>
+
+        {/* Quick Saved Plates — clean subtle chips */}
+        {savedPlates.length > 0 && (
+          <div className="flex items-center justify-center gap-2 flex-wrap text-xs text-muted-foreground">
+            <span>Placas recientes:</span>
+            {savedPlates.map((p) => (
+              <button
+                key={p}
+                type="button"
+                onClick={() => onPlateChange(p)}
+                className={cn(
+                  'rounded-full px-2.5 py-1 font-mono text-[11px] tracking-wide transition-colors cursor-pointer',
+                  cleanPlate === p
+                    ? 'bg-secondary text-foreground font-semibold'
+                    : 'bg-secondary/50 text-foreground/80 hover:bg-secondary hover:text-foreground'
+                )}
+              >
+                {formatPlateDisplay(p)}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Subtle Native Sponsored Ad Bar anchored cleanly at bottom */}
+      {/* Subtle Native Sponsored Ad Bar */}
       <div className="pt-8">
         <SponsoredAdCard ad={activeAd} variant="minimal" onAdClick={onAdClick} />
       </div>

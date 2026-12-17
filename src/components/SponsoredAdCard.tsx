@@ -40,25 +40,23 @@ export function SponsoredAdCard({
           type="button"
           onClick={handleOpen}
           className={cn(
-            'group w-full flex items-center justify-between gap-3 rounded-2xl border border-border/80 bg-transparent px-4 py-2.5 text-left transition-colors hover:bg-secondary/60 cursor-pointer',
+            'group w-full flex items-center justify-between gap-3 rounded-full border border-border/80 bg-transparent px-3.5 py-2 text-left transition-colors hover:bg-secondary/60 cursor-pointer',
             className
           )}
         >
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-secondary text-[11px] font-semibold text-foreground">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-[10px] font-semibold text-foreground">
               {ad.accentInitials}
             </span>
-            <div className="min-w-0">
-              <p className="text-xs text-foreground truncate">
-                <span className="font-medium">{ad.businessName}</span>
-                <span className="text-muted-foreground"> · {ad.title}</span>
-              </p>
-            </div>
+            <p className="text-xs text-foreground truncate">
+              <span className="font-medium">{ad.businessName}</span>
+              <span className="text-muted-foreground"> · {ad.title}</span>
+            </p>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 text-[11px] text-muted-foreground group-hover:text-foreground transition-colors">
+          <div className="flex items-center gap-1 shrink-0 text-[11px] text-muted-foreground group-hover:text-foreground transition-colors">
             <span>Patrocinado</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.65} />
           </div>
         </button>
       ) : (
@@ -72,8 +70,8 @@ export function SponsoredAdCard({
           <div className="flex items-center gap-3.5">
             <div
               className={cn(
-                'shrink-0 rounded-xl bg-background border border-border flex items-center justify-center font-semibold tracking-tight text-foreground',
-                variant === 'full' ? 'h-10 w-10 text-xs' : 'h-9 w-9 text-xs'
+                'shrink-0 rounded-full bg-background border border-border flex items-center justify-center font-semibold tracking-tight text-foreground',
+                variant === 'full' ? 'h-10 w-10 text-xs' : 'h-8 w-8 text-[11px]'
               )}
             >
               {ad.accentInitials}
@@ -120,7 +118,7 @@ export function SponsoredAdCard({
               {ad.description}
             </p>
             <p className="text-xs text-muted-foreground pt-1 inline-flex items-center gap-1">
-              <MapPin className="h-3 w-3" strokeWidth={1.75} />
+              <MapPin className="h-3.5 w-3.5" strokeWidth={1.65} />
               {ad.distanceText}
             </p>
           </div>
@@ -140,7 +138,7 @@ export function SponsoredAdCard({
                 </>
               ) : (
                 <>
-                  <Tag className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <Tag className="h-3.5 w-3.5" strokeWidth={1.65} />
                   Copiar
                 </>
               )}

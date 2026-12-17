@@ -4,7 +4,7 @@ import {
   LayoutDashboard,
   Moon,
   PanelLeftClose,
-  Plus,
+  SquarePen,
   ShieldCheck,
   Sun,
   X,
@@ -42,7 +42,7 @@ export function Sidebar({
     id: AppView
     label: string
     icon: typeof Car
-    badge?: string
+    count?: number
   }[] = [
     {
       id: 'driver',
@@ -53,7 +53,7 @@ export function Sidebar({
       id: 'tickets',
       label: 'Mis tickets',
       icon: Clock,
-      badge: activeTicketCount > 0 ? String(activeTicketCount) : undefined,
+      count: activeTicketCount > 0 ? activeTicketCount : undefined,
     },
     {
       id: 'fiscal',
@@ -69,37 +69,40 @@ export function Sidebar({
 
   const content = (
     <div className="flex h-full w-[260px] flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border">
-      {/* Top row matching ChatGPT sidebar */}
+      {/* Top row matching ChatGPT sidebar exact proportions */}
       <div className="flex h-14 items-center justify-between px-3">
         <button
           onClick={onNewTicket}
-          className="flex items-center gap-2 rounded-xl px-2.5 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent transition-colors cursor-pointer"
+          className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold tracking-tight text-sidebar-foreground hover:bg-sidebar-accent transition-colors cursor-pointer"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-semibold">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background text-foreground text-[11px] font-semibold">
             P
           </span>
           <span>Parquea</span>
         </button>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <Button
             variant="ghost"
             size="icon"
             onClick={onNewTicket}
             title="Nuevo ticket"
-            className="h-8 w-8 rounded-lg"
+            className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
           >
-            <Plus className="h-4 w-4" strokeWidth={1.75} />
+            <SquarePen className="h-[18px] w-[18px]" strokeWidth={1.65} />
           </Button>
           <Button
             variant="ghost"
             size="icon"
             onClick={onClose}
             title="Cerrar menú"
-            className="h-8 w-8 rounded-lg"
+            className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
           >
-            <PanelLeftClose className="h-4 w-4 hidden md:block" strokeWidth={1.75} />
-            <X className="h-4 w-4 md:hidden" strokeWidth={1.75} />
+            <PanelLeftClose
+              className="h-[18px] w-[18px] hidden md:block"
+              strokeWidth={1.65}
+            />
+            <X className="h-[18px] w-[18px] md:hidden" strokeWidth={1.65} />
           </Button>
         </div>
       </div>
@@ -118,19 +121,22 @@ export function Sidebar({
                   if (window.innerWidth < 768) onClose()
                 }}
                 className={cn(
-                  'w-full flex items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors cursor-pointer',
+                  'w-full flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-colors cursor-pointer',
                   isActive
                     ? 'bg-sidebar-accent text-sidebar-accent-foreground font-medium'
                     : 'text-sidebar-foreground/85 hover:bg-sidebar-accent/70'
                 )}
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.75} />
+                  <Icon
+                    className="h-[18px] w-[18px] shrink-0 text-muted-foreground"
+                    strokeWidth={1.65}
+                  />
                   {item.label}
                 </span>
-                {item.badge && (
-                  <span className="font-mono tabular-nums text-[11px] rounded-full bg-primary text-primary-foreground px-1.5 py-0.5 leading-none">
-                    {item.badge}
+                {item.count !== undefined && (
+                  <span className="tabular-nums text-xs text-muted-foreground">
+                    {item.count}
                   </span>
                 )}
               </button>
@@ -138,10 +144,10 @@ export function Sidebar({
           })}
         </div>
 
-        {/* Saved Plates (ChatGPT history list feel) */}
+        {/* Saved Plates (ChatGPT history list feel — action visible on hover) */}
         {savedPlates.length > 0 && (
           <div>
-            <p className="px-3 mb-1.5 text-[11px] font-medium text-muted-foreground">
+            <p className="px-2.5 mb-1.5 text-[11px] font-medium text-muted-foreground">
               Placas recientes
             </p>
             <div className="space-y-0.5">
@@ -152,12 +158,14 @@ export function Sidebar({
                     onQuickPlate(plate)
                     if (window.innerWidth < 768) onClose()
                   }}
-                  className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs text-sidebar-foreground/85 hover:bg-sidebar-accent transition-colors cursor-pointer"
+                  className="group w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] text-sidebar-foreground/85 hover:bg-sidebar-accent transition-colors cursor-pointer"
                 >
                   <span className="font-mono font-medium tracking-wide">
                     {formatPlateDisplay(plate)}
                   </span>
-                  <span className="text-[11px] text-muted-foreground">Usar</span>
+                  <span className="text-[11px] text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
+                    Usar
+                  </span>
                 </button>
               ))}
             </div>
@@ -169,24 +177,19 @@ export function Sidebar({
       <div className="border-t border-sidebar-border p-2.5 space-y-1">
         <button
           onClick={onToggleDarkMode}
-          className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-xs text-sidebar-foreground hover:bg-sidebar-accent transition-colors cursor-pointer"
+          className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-sidebar-foreground/85 hover:bg-sidebar-accent transition-colors cursor-pointer"
         >
-          <span className="flex items-center gap-2.5">
-            {darkMode ? (
-              <Sun className="h-4 w-4" strokeWidth={1.75} />
-            ) : (
-              <Moon className="h-4 w-4" strokeWidth={1.75} />
-            )}
-            {darkMode ? 'Modo claro' : 'Modo oscuro'}
-          </span>
-          <span className="text-[11px] text-muted-foreground">
-            {darkMode ? 'Claro' : 'Oscuro'}
-          </span>
+          {darkMode ? (
+            <Sun className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.65} />
+          ) : (
+            <Moon className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.65} />
+          )}
+          <span>{darkMode ? 'Modo claro' : 'Modo oscuro'}</span>
         </button>
 
-        <div className="px-3 py-2 text-[11px] text-muted-foreground">
-          <p className="font-medium text-sidebar-foreground">Sector Las Minas</p>
-          <p>San Antonio de los Altos · Piloto MVP</p>
+        <div className="px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
+          <p className="font-medium text-sidebar-foreground/90">Sector Las Minas</p>
+          <p>San Antonio de los Altos</p>
         </div>
       </div>
     </div>
@@ -194,7 +197,6 @@ export function Sidebar({
 
   return (
     <>
-      {/* Desktop collapsible sidebar */}
       <aside
         className={cn(
           'hidden md:block shrink-0 transition-[width] duration-200 overflow-hidden',
@@ -204,7 +206,6 @@ export function Sidebar({
         {content}
       </aside>
 
-      {/* Mobile slide-over drawer */}
       {open && (
         <div
           className="fixed inset-0 z-40 flex md:hidden bg-black/40 backdrop-blur-[1px] animate-in fade-in duration-150"

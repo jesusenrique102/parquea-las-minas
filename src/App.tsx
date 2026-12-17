@@ -282,44 +282,45 @@ export default function App() {
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
         {/* ChatGPT-style Top Bar */}
         <header className="flex h-14 shrink-0 items-center justify-between px-3 sm:px-4">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             {!sidebarOpen && (
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Abrir menú"
+                className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
               >
-                <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
+                <PanelLeftOpen className="h-[18px] w-[18px]" strokeWidth={1.65} />
               </Button>
             )}
 
-            {/* Model-switcher style Zone Selector */}
+            {/* Model-switcher style Zone Selector (avoids duplicating brand when sidebar is open) */}
             <button
               onClick={() => setQrModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-foreground hover:bg-accent transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
             >
-              <span>Parquea</span>
+              <span>{sidebarOpen ? selectedZone.name : 'Parquea'}</span>
               <span className="text-muted-foreground font-normal">
                 {selectedZone.code}
               </span>
               <ChevronDown
                 className="h-3.5 w-3.5 text-muted-foreground"
-                strokeWidth={1.75}
+                strokeWidth={1.65}
               />
             </button>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setQrModalOpen(true)}
               aria-label="Escanear QR de poste"
               title="Cambiar poste QR"
-              className="h-9 w-9 rounded-full"
+              className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
             >
-              <QrCode className="h-4 w-4" strokeWidth={1.75} />
+              <QrCode className="h-[18px] w-[18px]" strokeWidth={1.65} />
             </Button>
 
             <Button
@@ -328,12 +329,12 @@ export default function App() {
               onClick={() => setDarkMode((d) => !d)}
               aria-label="Cambiar tema"
               title={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-              className="h-9 w-9 rounded-full"
+              className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
             >
               {darkMode ? (
-                <Sun className="h-4 w-4" strokeWidth={1.75} />
+                <Sun className="h-[18px] w-[18px]" strokeWidth={1.65} />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.75} />
+                <Moon className="h-[18px] w-[18px]" strokeWidth={1.65} />
               )}
             </Button>
           </div>
