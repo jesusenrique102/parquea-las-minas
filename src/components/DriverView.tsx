@@ -261,23 +261,22 @@ export function DriverView({
         </div>
 
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground tabular-nums">
+          <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-foreground tabular-nums">
             Paga {formatUsd(amountUsd)}{' '}
-            <span className="text-base font-normal text-muted-foreground">
+            <span className="text-[15px] font-normal text-muted-foreground">
               ({formatBs(amountBs)})
             </span>
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground">
             {durationMinutes >= 60 ? `${durationMinutes / 60} h` : `${durationMinutes} min`} en{' '}
             {selectedZone.name}, hasta las{' '}
             <span className="tabular-nums text-foreground font-medium">
               {formatClockTime(estimatedEnd)}
             </span>
-            .
           </p>
         </div>
 
-        <div className="grid grid-cols-3 gap-1 rounded-full bg-secondary p-1">
+        <div className="grid grid-cols-3 gap-1 rounded-full bg-secondary p-[3px]">
           {[
             { id: 'pago_movil' as const, label: 'Pago Móvil', icon: Smartphone },
             { id: 'card' as const, label: 'Tarjeta', icon: CreditCard },
@@ -290,7 +289,7 @@ export function DriverView({
                 key={m.id}
                 onClick={() => setPaymentMethod(m.id)}
                 className={cn(
-                  'flex items-center justify-center gap-1.5 rounded-full py-2 text-xs font-medium transition-colors cursor-pointer',
+                  'flex h-8 items-center justify-center gap-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer',
                   active
                     ? 'bg-background text-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -305,47 +304,49 @@ export function DriverView({
 
         {paymentMethod === 'pago_movil' && (
           <div className="space-y-4">
-            <div className="rounded-2xl border border-border divide-y divide-border overflow-hidden">
-              {[
-                { key: 'bank', label: 'Banco', value: config.pagoMovil.bank },
-                { key: 'phone', label: 'Teléfono', value: config.pagoMovil.phone },
-                { key: 'rif', label: 'RIF', value: config.pagoMovil.rif },
-                {
-                  key: 'amount',
-                  label: 'Monto',
-                  value: amountBs.toFixed(2),
-                  display: formatBs(amountBs),
-                },
-              ].map((row) => (
-                <div
-                  key={row.key}
-                  className="flex items-center justify-between px-4 py-2.5 text-sm"
-                >
-                  <span className="text-muted-foreground">{row.label}</span>
-                  <button
-                    type="button"
-                    onClick={() => copyValue(row.key, row.value)}
-                    className="inline-flex items-center gap-2 tabular-nums text-sm font-medium text-foreground hover:opacity-75 transition-opacity cursor-pointer"
+            <div>
+              <div className="rounded-xl border border-border divide-y divide-border overflow-hidden">
+                {[
+                  { key: 'bank', label: 'Banco', value: config.pagoMovil.bank },
+                  { key: 'phone', label: 'Teléfono', value: config.pagoMovil.phone },
+                  { key: 'rif', label: 'RIF', value: config.pagoMovil.rif },
+                  {
+                    key: 'amount',
+                    label: 'Monto',
+                    value: amountBs.toFixed(2),
+                    display: formatBs(amountBs),
+                  },
+                ].map((row) => (
+                  <div
+                    key={row.key}
+                    className="flex items-center justify-between px-3.5 py-2.5 text-[13px]"
                   >
-                    <span>{row.display ?? row.value}</span>
-                    {copiedField === row.key ? (
-                      <Check className="h-3.5 w-3.5 text-success-foreground" strokeWidth={2} />
-                    ) : (
-                      <Copy className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.65} />
-                    )}
-                  </button>
-                </div>
-              ))}
-            </div>
+                    <span className="text-muted-foreground">{row.label}</span>
+                    <button
+                      type="button"
+                      onClick={() => copyValue(row.key, row.value)}
+                      className="inline-flex items-center gap-2 tabular-nums text-[13px] font-medium text-foreground hover:opacity-75 transition-opacity cursor-pointer"
+                    >
+                      <span>{row.display ?? row.value}</span>
+                      {copiedField === row.key ? (
+                        <Check className="h-3.5 w-3.5 text-success-foreground" strokeWidth={2} />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5 text-muted-foreground" strokeWidth={1.65} />
+                      )}
+                    </button>
+                  </div>
+                ))}
+              </div>
 
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={copyAllPagoMovil}
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-              >
-                {copiedField === 'all' ? 'Datos copiados' : 'Copiar todos los datos'}
-              </button>
+              <div className="flex justify-end mt-2">
+                <button
+                  type="button"
+                  onClick={copyAllPagoMovil}
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                >
+                  {copiedField === 'all' ? 'Datos copiados' : 'Copiar todos los datos'}
+                </button>
+              </div>
             </div>
 
             <div className="space-y-1.5">
@@ -356,7 +357,7 @@ export function DriverView({
                 <button
                   type="button"
                   onClick={() => setPaymentRef('482915')}
-                  className="text-muted-foreground hover:text-foreground underline cursor-pointer"
+                  className="text-muted-foreground hover:text-foreground underline underline-offset-2 cursor-pointer"
                 >
                   Llenar demo
                 </button>
@@ -369,15 +370,15 @@ export function DriverView({
                   setPaymentRef(e.target.value.replace(/\D/g, '').slice(0, 8))
                 }
                 placeholder="Últimos 4 a 6 dígitos"
-                className="w-full h-11 rounded-2xl border border-input bg-background px-4 tabular-nums text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className="w-full h-10 rounded-xl border border-input bg-background px-3.5 tabular-nums text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-foreground/40 transition-colors"
               />
             </div>
           </div>
         )}
 
         {paymentMethod === 'card' && (
-          <div className="rounded-2xl border border-border px-4 py-3.5 flex items-center justify-between">
-            <span className="tabular-nums text-sm text-foreground">
+          <div className="rounded-xl border border-border px-3.5 py-3 flex items-center justify-between">
+            <span className="tabular-nums text-[13px] font-medium text-foreground">
               •••• •••• •••• 4242
             </span>
             <span className="text-xs text-muted-foreground">Visa Demo</span>
@@ -385,10 +386,10 @@ export function DriverView({
         )}
 
         {paymentMethod === 'zelle' && (
-          <div className="rounded-2xl border border-border px-4 py-3.5 flex items-center justify-between">
+          <div className="rounded-xl border border-border px-3.5 py-3 flex items-center justify-between">
             <div>
-              <p className="text-xs text-muted-foreground">Correo Zelle</p>
-              <p className="text-sm font-medium text-foreground mt-0.5">
+              <p className="text-[11px] text-muted-foreground">Correo Zelle</p>
+              <p className="text-[13px] font-medium text-foreground mt-0.5">
                 pagos@parquealasminas.com
               </p>
             </div>
@@ -405,7 +406,7 @@ export function DriverView({
         <Button
           variant="primary"
           size="lg"
-          className="w-full h-11"
+          className="w-full"
           disabled={!canConfirm}
           onClick={handleConfirmPayment}
         >

@@ -28,11 +28,12 @@ export function formatBs(amount: number): string {
 }
 
 export function formatClockTime(timestamp: number): string {
-  return new Date(timestamp).toLocaleTimeString('es-VE', {
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  })
+  const date = new Date(timestamp)
+  const hours24 = date.getHours()
+  const minutes = String(date.getMinutes()).padStart(2, '0')
+  const suffix = hours24 >= 12 ? 'PM' : 'AM'
+  const hours12 = hours24 % 12 || 12
+  return `${hours12}:${minutes} ${suffix}`
 }
 
 export function formatCountdown(remainingMs: number): string {
