@@ -72,9 +72,7 @@ function loadState(): PersistedState {
 export default function App() {
   const initial = useMemo(() => loadState(), [])
   const [now, setNow] = useState(() => Date.now())
-  const [sidebarOpen, setSidebarOpen] = useState(
-    () => typeof window !== 'undefined' && window.innerWidth >= 1024
-  )
+  const [sidebarOpen, setSidebarOpen] = useState(false)
   const [activeView, setActiveView] = useState<AppView>('driver')
   const [selectedZone, setSelectedZone] = useState<Zone>(LAS_MINAS_ZONES[0])
   const [sessions, setSessions] = useState<ParkingSession[]>(initial.sessions)
@@ -312,15 +310,16 @@ export default function App() {
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1">
             <Button
-              variant="outline"
-              size="sm"
+              variant="ghost"
+              size="icon"
               onClick={() => setQrModalOpen(true)}
-              className="h-8 px-3 text-xs"
+              aria-label="Escanear QR de poste"
+              title="Cambiar poste QR"
+              className="h-9 w-9 rounded-full"
             >
-              <QrCode className="h-3.5 w-3.5" strokeWidth={1.75} />
-              <span className="hidden sm:inline">Escanear QR</span>
+              <QrCode className="h-4 w-4" strokeWidth={1.75} />
             </Button>
 
             <Button
@@ -328,7 +327,8 @@ export default function App() {
               size="icon"
               onClick={() => setDarkMode((d) => !d)}
               aria-label="Cambiar tema"
-              className="h-8 w-8"
+              title={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              className="h-9 w-9 rounded-full"
             >
               {darkMode ? (
                 <Sun className="h-4 w-4" strokeWidth={1.75} />
