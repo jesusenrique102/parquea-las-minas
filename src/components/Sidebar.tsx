@@ -4,18 +4,19 @@ import {
   LayoutDashboard,
   Moon,
   PanelLeftClose,
-  SquarePen,
   ShieldCheck,
+  SquarePen,
   Sun,
   X,
 } from 'lucide-react'
-import type { AppView } from '../data/mockData'
+import type { AppMode, AppView } from '../data/mockData'
 import { cn, formatPlateDisplay } from '../lib/utils'
 import { Button } from './ui/primitives'
 
 interface SidebarProps {
   open: boolean
   onClose: () => void
+  appMode: AppMode
   activeView: AppView
   onSelectView: (view: AppView) => void
   onNewTicket: () => void
@@ -29,6 +30,7 @@ interface SidebarProps {
 export function Sidebar({
   open,
   onClose,
+  appMode,
   activeView,
   onSelectView,
   onNewTicket,
@@ -38,7 +40,7 @@ export function Sidebar({
   darkMode,
   onToggleDarkMode,
 }: SidebarProps) {
-  const navItems: {
+  const clientNavItems: {
     id: AppView
     label: string
     icon: typeof Car
@@ -55,42 +57,56 @@ export function Sidebar({
       icon: Clock,
       count: activeTicketCount > 0 ? activeTicketCount : undefined,
     },
-    {
-      id: 'fiscal',
-      label: 'Vista Fiscal',
-      icon: ShieldCheck,
-    },
+  ]
+
+  const backofficeNavItems: {
+    id: AppView
+    label: string
+    icon: typeof Car
+    count?: number
+  }[] = [
     {
       id: 'admin',
       label: 'Panel Admin',
       icon: LayoutDashboard,
     },
+    {
+      id: 'fiscal',
+      label: 'Vista Fiscal',
+      icon: ShieldCheck,
+    },
   ]
+
+  const navItems = appMode === 'client' ? clientNavItems : backofficeNavItems
 
   const content = (
     <div className="flex h-full w-[260px] flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border">
-      {/* Top row matching ChatGPT sidebar exact proportions */}
+      {/* Top row matching ChatGPT sidebar */}
       <div className="flex h-14 items-center justify-between px-3">
         <button
-          onClick={onNewTicket}
+          onClick={() =>
+            appMode === 'client' ? onNewTicket() : onSelectView('admin')
+          }
           className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold tracking-tight text-sidebar-foreground hover:bg-sidebar-accent transition-colors cursor-pointer"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background text-foreground text-[11px] font-semibold">
             P
           </span>
-          <span>Parquea</span>
+          <span>{appMode === 'client' ? 'Parquea' : 'Parquea Ops'}</span>
         </button>
 
         <div className="flex items-center gap-0.5">
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onNewTicket}
-            title="Nuevo ticket"
-            className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
-          >
-            <SquarePen className="h-[18px] w-[18px]" strokeWidth={1.65} />
-          </Button>
+          {appMode === 'client' && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onNewTicket}
+              title="Nuevo ticket"
+              className="h-8 w-8 rounded-lg text-muted-foreground hover:text-foreground"
+            >
+              <SquarePen className="h-[18px] w-[18px]" strokeWidth={1.65} />
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="icon"
@@ -144,8 +160,8 @@ export function Sidebar({
           })}
         </div>
 
-        {/* Saved Plates (ChatGPT history list feel — action visible on hover) */}
-        {savedPlates.length > 0 && (
+        {/* Saved Plates — Client mode only */}
+        {appMode === 'client' && savedPlates.length > 0 && (
           <div>
             <p className="px-2.5 mb-1.5 text-[11px] font-medium text-muted-foreground">
               Placas recientes
@@ -180,15 +196,23 @@ export function Sidebar({
           className="w-full flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] text-sidebar-foreground/85 hover:bg-sidebar-accent transition-colors cursor-pointer"
         >
           {darkMode ? (
-            <Sun className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.65} />
+            <Sun
+              className="h-[18px] w-[18px] text-muted-foreground"
+              strokeWidth={1.65}
+            />
           ) : (
-            <Moon className="h-[18px] w-[18px] text-muted-foreground" strokeWidth={1.65} />
+            <Moon
+              className="h-[18px] w-[18px] text-muted-foreground"
+              strokeWidth={1.65}
+            />
           )}
           <span>{darkMode ? 'Modo claro' : 'Modo oscuro'}</span>
         </button>
 
         <div className="px-2.5 py-1.5 text-[11px] leading-relaxed text-muted-foreground">
-          <p className="font-medium text-sidebar-foreground/90">Sector Las Minas</p>
+          <p className="font-medium text-sidebar-foreground/90">
+            {appMode === 'client' ? 'Sector Las Minas' : 'Operación Las Minas'}
+          </p>
           <p>San Antonio de los Altos</p>
         </div>
       </div>

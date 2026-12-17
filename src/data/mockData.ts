@@ -1,3 +1,4 @@
+export type AppMode = 'client' | 'backoffice'
 export type AppView = 'driver' | 'tickets' | 'fiscal' | 'admin'
 export type VehicleType = 'car' | 'moto'
 export type PaymentMethod = 'pago_movil' | 'card' | 'zelle'

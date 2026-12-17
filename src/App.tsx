@@ -20,6 +20,7 @@ import {
   INITIAL_ADS,
   LAS_MINAS_ZONES,
   type AppConfig,
+  type AppMode,
   type AppView,
   type ParkingSession,
   type PaymentMethod,
@@ -73,6 +74,7 @@ export default function App() {
   const initial = useMemo(() => loadState(), [])
   const [now, setNow] = useState(() => Date.now())
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [appMode, setAppMode] = useState<AppMode>('client')
   const [activeView, setActiveView] = useState<AppView>('driver')
   const [selectedZone, setSelectedZone] = useState<Zone>(LAS_MINAS_ZONES[0])
   const [sessions, setSessions] = useState<ParkingSession[]>(initial.sessions)
@@ -256,19 +258,35 @@ export default function App() {
     setAds((prev) => [created, ...prev])
   }
 
+  const handleSwitchMode = (nextMode: AppMode) => {
+    setAppMode(nextMode)
+    if (nextMode === 'client') {
+      if (activeView !== 'driver' && activeView !== 'tickets') {
+        setActiveView('driver')
+      }
+    } else {
+      if (activeView !== 'admin' && activeView !== 'fiscal') {
+        setActiveView('admin')
+      }
+    }
+  }
+
   return (
     <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
+        appMode={appMode}
         activeView={activeView}
         onSelectView={setActiveView}
         onNewTicket={() => {
+          setAppMode('client')
           setFocusedSessionId(null)
           setActiveView('driver')
         }}
         savedPlates={savedPlates}
         onQuickPlate={(plate) => {
+          setAppMode('client')
           setFocusedSessionId(null)
           setPlateInput(plate)
           setActiveView('driver')
@@ -280,48 +298,93 @@ export default function App() {
 
       {/* Main Column */}
       <div className="flex flex-1 flex-col min-w-0 overflow-hidden">
-        {/* ChatGPT-style Top Bar */}
-        <header className="flex h-14 shrink-0 items-center justify-between px-3 sm:px-4">
-          <div className="flex items-center gap-1">
+        {/* ChatGPT-style Top Bar with Client / Backoffice Switch */}
+        <header className="grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-4 gap-2">
+          {/* Left: Sidebar toggle + Context switcher */}
+          <div className="flex items-center gap-1 min-w-0">
             {!sidebarOpen && (
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Abrir menú"
-                className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
+                className="h-9 w-9 shrink-0 rounded-lg text-muted-foreground hover:text-foreground"
               >
                 <PanelLeftOpen className="h-[18px] w-[18px]" strokeWidth={1.65} />
               </Button>
             )}
 
-            {/* Model-switcher style Zone Selector (avoids duplicating brand when sidebar is open) */}
-            <button
-              onClick={() => setQrModalOpen(true)}
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground hover:bg-accent transition-colors cursor-pointer"
-            >
-              <span>{sidebarOpen ? selectedZone.name : 'Parquea'}</span>
-              <span className="text-muted-foreground font-normal">
-                {selectedZone.code}
+            {appMode === 'client' ? (
+              <button
+                onClick={() => setQrModalOpen(true)}
+                className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-foreground hover:bg-accent transition-colors cursor-pointer truncate"
+              >
+                <span className="truncate">
+                  {sidebarOpen ? selectedZone.name : 'Parquea'}
+                </span>
+                <span className="text-muted-foreground font-normal shrink-0">
+                  {selectedZone.code}
+                </span>
+                <ChevronDown
+                  className="h-3.5 w-3.5 text-muted-foreground shrink-0"
+                  strokeWidth={1.65}
+                />
+              </button>
+            ) : (
+              <span className="px-2 py-1.5 text-sm font-medium text-foreground truncate">
+                {activeView === 'admin' ? 'Panel Admin' : 'Vista Fiscal'}
               </span>
-              <ChevronDown
-                className="h-3.5 w-3.5 text-muted-foreground"
-                strokeWidth={1.65}
-              />
+            )}
+          </div>
+
+          {/* Center: Clean Client / Backoffice Mode Switch */}
+          <div
+            role="tablist"
+            aria-label="Cambiar vista Cliente o Backoffice"
+            className="inline-flex items-center rounded-full bg-secondary p-[3px]"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={appMode === 'client'}
+              onClick={() => handleSwitchMode('client')}
+              className={`h-7 rounded-full px-3 text-xs font-medium transition-colors cursor-pointer ${
+                appMode === 'client'
+                  ? 'bg-background text-foreground shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Cliente
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={appMode === 'backoffice'}
+              onClick={() => handleSwitchMode('backoffice')}
+              className={`h-7 rounded-full px-3 text-xs font-medium transition-colors cursor-pointer ${
+                appMode === 'backoffice'
+                  ? 'bg-background text-foreground shadow-xs'
+                  : 'text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              Backoffice
             </button>
           </div>
 
-          <div className="flex items-center gap-0.5">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setQrModalOpen(true)}
-              aria-label="Escanear QR de poste"
-              title="Cambiar poste QR"
-              className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
-            >
-              <QrCode className="h-[18px] w-[18px]" strokeWidth={1.65} />
-            </Button>
+          {/* Right: Contextual Actions */}
+          <div className="flex items-center justify-end gap-0.5">
+            {appMode === 'client' && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setQrModalOpen(true)}
+                aria-label="Escanear QR de poste"
+                title="Cambiar poste QR"
+                className="h-9 w-9 rounded-lg text-muted-foreground hover:text-foreground"
+              >
+                <QrCode className="h-[18px] w-[18px]" strokeWidth={1.65} />
+              </Button>
+            )}
 
             <Button
               variant="ghost"
